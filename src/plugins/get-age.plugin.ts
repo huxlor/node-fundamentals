@@ -1,7 +1,6 @@
-const getAgePlugin = require('get-age');
+import getAgePlugin = require('get-age');   
 
-const getAge = (birthdate) => {
-
+export const getAge = (birthdate: string) => {
     if (!birthdate) {
         throw new Error('Birthdate is required');
     }
@@ -19,8 +18,4 @@ const getAge = (birthdate) => {
     }
 
     return getAgePlugin(birthdate);
-}
-
-module.exports = {
-    getAge
 }

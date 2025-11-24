@@ -1,13 +1,9 @@
-const { v4: uuidv4 } = require('uuid');
+import { v4 as uuidv4 } from 'uuid';
 
-const getUUID = () => {
+export const getUUID = () => {
     if (!uuidv4) {
         throw new Error('uuidv4 is not defined');
     }
 
     return uuidv4();
-}
-
-module.exports = {
-    getUUID
 }

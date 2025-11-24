@@ -1,6 +1,6 @@
 // Destructuring de arrays en JavaScript
 
-const superheroes = ['Batman', 'Superman', 'Wonder Woman', 'Flash', 'Aquaman'];
+const superheroes: string[] = ['Batman', 'Superman', 'Wonder Woman', 'Flash', 'Aquaman'];
 
 // Destructuring básico
 const [first, second, third] = superheroes;
@@ -19,6 +19,6 @@ console.log('Resto:', resto);
 const [a, b, c, d, e, f = 'No existe'] = superheroes;
 console.log('Con default:', f);
 
-module.exports = {
+export {
   superheroes
 };
