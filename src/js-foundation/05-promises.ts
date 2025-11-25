@@ -1,4 +1,4 @@
-import { httpClientPlugin, httpClientPluginAxios } from "../plugins";
+import { httpClientPluginAxios } from "../plugins/http-client.plugin";
 
 // const getPokemonById = (id: number): Promise<string> => {
 //     const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
@@ -9,11 +9,10 @@ import { httpClientPlugin, httpClientPluginAxios } from "../plugins";
 // }
 
 export const getPokemonById = async (id: number): Promise<string> => {
-  const data = await httpClientPluginAxios.get(
-    `https://pokeapi.co/api/v2/pokemon/${id}`
-  );
-  if (!data) {
-    throw new Error("Pokemon not found");
+  try {
+    const data = await httpClientPluginAxios.get(`https://pokeapi.co/api/v2/pokemon/${id}`);
+    return data.name;
+  } catch (error) {
+    throw new Error(`Pokemon with id ${id} not found`);
   }
-  return data.name;
 };

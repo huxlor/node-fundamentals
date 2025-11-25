@@ -42,5 +42,12 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  "exclude": [
+    "jest.config.ts",
+    "tests",
+    "node_modules",
+    "dist",
+    "coverage"
+  ]
 }
